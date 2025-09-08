@@ -1,9 +1,28 @@
-// Mock Turnkey implementation for development
-console.warn('Using mock Turnkey implementation. Wallet features will use mock data.');
+import { TurnkeyApi } from '@turnkey/http';
+import { WebauthnStamper } from '@turnkey/webauthn-stamper';
 
-// Mock Turnkey client - always null to use mock implementations
+const turnkeyBaseUrl = import.meta.env.VITE_TURNKEY_API_BASE_URL;
+const turnkeyOrganizationId = import.meta.env.VITE_TURNKEY_ORGANIZATION_ID;
+
+if (!turnkeyBaseUrl || !turnkeyOrganizationId) {
+  console.warn('Turnkey configuration not found. Wallet features will use mock data.');
+}
+
+// Initialize Turnkey client (in production, this would be done server-side)
 let turnkeyClient = null;
 
+if (turnkeyBaseUrl && turnkeyOrganizationId) {
+  // Note: In production, WebAuthn stamper is used for browser-based authentication
+  const stamper = new WebauthnStamper({
+    rpId: window.location.hostname,
+  });
+
+  turnkeyClient = new TurnkeyApi({
+    baseUrl: turnkeyBaseUrl,
+    stamper,
+    organizationId: turnkeyOrganizationId,
+  });
+}
 // Wallet service for managing user wallets
 export const walletService = {
   /**
