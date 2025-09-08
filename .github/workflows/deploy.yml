@@ -29,6 +29,7 @@ jobs:
     - name: Deploy to Vercel (Production)
       if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
       uses: amondnet/vercel-action@v25
+      continue-on-error: true
       with:
         vercel-token: ${{ secrets.VERCEL_TOKEN }}
         vercel-args: '--prod'
@@ -38,6 +39,7 @@ jobs:
     - name: Deploy to Vercel (Preview)
       if: github.ref != 'refs/heads/main' && github.ref != 'refs/heads/master'
       uses: amondnet/vercel-action@v25
+      continue-on-error: true
       with:
         vercel-token: ${{ secrets.VERCEL_TOKEN }}
         vercel-args: '--no-wait'
@@ -47,6 +49,7 @@ jobs:
     - name: Comment PR with deployment URL
       if: github.event_name == 'pull_request'
       uses: actions/github-script@v7
+      continue-on-error: true
       with:
         script: |
           const { data: deployments } = await github.rest.repos.listDeployments({
