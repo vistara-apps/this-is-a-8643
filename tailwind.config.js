@@ -11,6 +11,7 @@ export default {
         accent: 'hsl(17, 90%, 55%)',
         bg: 'hsl(220, 15%, 98%)',
         surface: 'hsl(0, 0%, 100%)',
+        border: 'hsl(220, 15%, 90%)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
