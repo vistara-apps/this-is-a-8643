@@ -1,16 +1,8 @@
-import { loadStripe } from '@stripe/stripe-js';
+// Mock Stripe implementation for development
+console.warn('Using mock Stripe implementation. Fiat payment features will use mock data.');
 
-const stripePublishableKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
-
-if (!stripePublishableKey) {
-  console.warn('Stripe publishable key not found. Fiat payment features will use mock data.');
-}
-
-// Initialize Stripe
+// Mock Stripe promise - always null to use mock implementations
 let stripePromise = null;
-if (stripePublishableKey) {
-  stripePromise = loadStripe(stripePublishableKey);
-}
 
 // Stripe service for fiat payments
 export const stripeService = {

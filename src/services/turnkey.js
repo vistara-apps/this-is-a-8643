@@ -1,29 +1,8 @@
-import { TurnkeyApi } from '@turnkey/http';
-import { ApiKeyStamper } from '@turnkey/api-key-stamper';
+// Mock Turnkey implementation for development
+console.warn('Using mock Turnkey implementation. Wallet features will use mock data.');
 
-const turnkeyBaseUrl = import.meta.env.VITE_TURNKEY_API_BASE_URL;
-const turnkeyOrganizationId = import.meta.env.VITE_TURNKEY_ORGANIZATION_ID;
-
-if (!turnkeyBaseUrl || !turnkeyOrganizationId) {
-  console.warn('Turnkey configuration not found. Wallet features will use mock data.');
-}
-
-// Initialize Turnkey client (in production, this would be done server-side)
+// Mock Turnkey client - always null to use mock implementations
 let turnkeyClient = null;
-
-if (turnkeyBaseUrl && turnkeyOrganizationId) {
-  // Note: In production, API key stamper should be on the server
-  const stamper = new ApiKeyStamper({
-    apiPublicKey: 'your-api-public-key',
-    apiPrivateKey: 'your-api-private-key',
-  });
-
-  turnkeyClient = new TurnkeyApi({
-    baseUrl: turnkeyBaseUrl,
-    stamper,
-    organizationId: turnkeyOrganizationId,
-  });
-}
 
 // Wallet service for managing user wallets
 export const walletService = {

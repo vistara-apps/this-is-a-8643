@@ -1,6 +1,5 @@
 import React from 'react';
 import { MessageCircle, Compass, User, Settings } from 'lucide-react';
-import { ConnectButton } from '@rainbow-me/rainbowkit';
 
 const AppShell = ({ children, activeView, onViewChange, user }) => {
   const navItems = [
@@ -21,7 +20,9 @@ const AppShell = ({ children, activeView, onViewChange, user }) => {
         </div>
         
         <div className="flex items-center space-x-3">
-          <ConnectButton />
+          <button className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors">
+            Connect Wallet
+          </button>
         </div>
       </header>
 
