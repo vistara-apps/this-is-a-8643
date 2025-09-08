@@ -1,18 +1,67 @@
 import React, { useState, useEffect } from 'react';
+import { PrivyProvider } from '@privy-io/react-auth';
+import { Toaster } from 'react-hot-toast';
+import { privyConfig } from './services/privy';
+import { UserProvider } from './contexts/UserContext';
+import { MessagingProvider } from './contexts/MessagingContext';
 import AppShell from './components/AppShell';
 import ChatView from './components/ChatView';
 import DiscoveryView from './components/DiscoveryView';
 import ProfileView from './components/ProfileView';
 import OnboardingView from './components/OnboardingView';
-import { useUser } from './hooks/useUser';
+import { useUser } from './contexts/UserContext';
 
+// Main App Component with Providers
 function App() {
+  return (
+    <PrivyProvider
+      appId={privyConfig.appId}
+      config={privyConfig.config}
+    >
+      <UserProvider>
+        <MessagingProvider>
+          <AppContent />
+          
+          {/* Toast notifications */}
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              duration: 4000,
+              style: {
+                background: 'hsl(0, 0%, 100%)',
+                color: 'hsl(220, 15%, 20%)',
+                border: '1px solid hsl(220, 15%, 90%)',
+                borderRadius: '10px',
+                boxShadow: '0 8px 24px hsla(0, 0%, 0%, 0.12)',
+              },
+            }}
+          />
+        </MessagingProvider>
+      </UserProvider>
+    </PrivyProvider>
+  );
+}
+
+// App Content Component (uses contexts)
+function AppContent() {
   const [activeView, setActiveView] = useState('chats');
   const [selectedChat, setSelectedChat] = useState(null);
-  const { user, isOnboarded } = useUser();
+  const { user, authenticated, loading } = useUser();
 
-  // Show onboarding if user hasn't completed it
-  if (!isOnboarded) {
+  // Show loading while initializing
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-bg flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading ConnectNow...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show onboarding if user isn't authenticated
+  if (!authenticated) {
     return <OnboardingView />;
   }
 
@@ -51,13 +100,15 @@ function App() {
   };
 
   return (
-    <AppShell 
-      activeView={activeView}
-      onViewChange={setActiveView}
-      user={user}
-    >
-      {renderMainContent()}
-    </AppShell>
+    <div className="min-h-screen bg-bg">
+      <AppShell 
+        activeView={activeView}
+        onViewChange={setActiveView}
+        user={user}
+      >
+        {renderMainContent()}
+      </AppShell>
+    </div>
   );
 }
 

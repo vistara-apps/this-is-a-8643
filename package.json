@@ -13,6 +13,10 @@
     "@dynamic-labs/sdk-react-core": "^2.0.0",
     "@rainbow-me/rainbowkit": "^2.2.8",
     "@tanstack/react-query": ">=5.0.0",
+    "@supabase/supabase-js": "^2.39.0",
+    "@privy-io/react-auth": "^1.46.0",
+    "@turnkey/http": "^2.12.0",
+    "@turnkey/api-types": "^0.37.0",
     "axios": "^1.6.0",
     "viem": "^2.0.0",
     "wagmi": "^2.15.6",
@@ -20,7 +24,15 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "lucide-react": "^0.263.1",
-    "openai": "^4.0.0"
+    "openai": "^4.0.0",
+    "stripe": "^14.15.0",
+    "socket.io-client": "^4.7.4",
+    "react-router-dom": "^6.20.1",
+    "date-fns": "^3.0.6",
+    "react-hot-toast": "^2.4.1",
+    "framer-motion": "^10.16.16",
+    "crypto-js": "^4.2.0",
+    "uuid": "^9.0.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.1",
